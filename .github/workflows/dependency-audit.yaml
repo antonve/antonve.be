@@ -17,7 +17,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 26.12.1
+          node-version: 26.13.1
 
       - name: Audit the full lockfile
         shell: bash
