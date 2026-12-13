@@ -17,12 +17,12 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 26.13.1
+          node-version: 26.14.0
 
       - name: Audit the full lockfile
         shell: bash
         run: |
-          npm install --global corepack@0.36.0
+          npm install --global corepack@0.37.0
           corepack pnpm audit --json | tee dependency-audit.json
 
       - name: Upload audit report

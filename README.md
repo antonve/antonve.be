@@ -4,11 +4,11 @@ A static [Astro](https://docs.astro.build/) site styled with Tailwind CSS 4. It
 ships HTML, CSS, self-hosted fonts, and images; its only JavaScript is a small
 inline script behind the light/dark theme toggle.
 
-Use Node.js 26.13.1 and the pnpm version pinned in `package.json`. Node 25 and
+Use Node.js 26.14.0 and the pnpm version pinned in `package.json`. Node 25 and
 later no longer bundle corepack, so install it first.
 
 ```bash
-npm install --global corepack@0.36.0
+npm install --global corepack@0.37.0
 corepack enable
 pnpm install --frozen-lockfile
 pnpm dev          # development server
