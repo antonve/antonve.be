@@ -16,7 +16,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 26.13.1
+          node-version: 26.14.0
 
       - name: Build and check the production image
         run: docker build --label org.opencontainers.image.revision="$GITHUB_SHA" --tag antonve-site:test .
@@ -27,7 +27,7 @@ jobs:
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/work" --workdir /work \
             "mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble" \
-            bash -lc 'npm install --global --force corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile --store-dir /tmp/pnpm-store'
+            bash -lc 'npm install --global --force corepack@0.37.0 && corepack enable && pnpm install --frozen-lockfile --store-dir /tmp/pnpm-store'
 
       - name: Test the exact production image
         env:
@@ -43,7 +43,7 @@ jobs:
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/work" --workdir /work \
             "mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble" \
-            bash -c 'npm install --global --force corepack@0.36.0 && corepack pnpm audit --json > dependency-audit.json'
+            bash -c 'npm install --global --force corepack@0.37.0 && corepack pnpm audit --json > dependency-audit.json'
 
       - name: Upload verification artifacts
         if: always()
