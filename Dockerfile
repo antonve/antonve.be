@@ -4,7 +4,7 @@ FROM docker.io/node:26.14.0-alpine AS build
 WORKDIR /app
 
 # Set up pnpm
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # Node 25+ no longer bundles corepack.
 RUN npm install --global corepack@0.37.0 && corepack enable && pnpm config set store-dir .pnpm-store
 RUN pnpm fetch
