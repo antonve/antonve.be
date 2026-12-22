@@ -89,12 +89,12 @@ checks npm/pnpm dependencies, Docker images, and GitHub Actions weekly. Minor
 and patch updates are grouped per ecosystem; the pre-1.0 npm dependencies
 `@astrojs/check` and `sharp` group only patches. Other updates get individual
 PRs, except TypeScript and Node type major upgrades, which are excluded from
-routine proposals to keep TypeScript 6 and Node 24 types aligned; Node 24 is the
-oldest runtime in use, inside the Playwright test image.
+routine proposals. `@astrojs/check` does not accept TypeScript 7 yet, and the
+Node types follow Node 24, the oldest release the `engines` range admits.
 Review each PR and require passing CI before merging; no automatic merge is
 configured.
 Enable the dependency graph, Dependabot alerts, and Dependabot security updates
 in repository settings for advisory-driven security PRs between version checks.
 When reviewing Node updates, keep `.node-version`, both workflows, and the
-Docker builder aligned on the same Node 26 release. The `engines` range also
-admits the Node 24 release bundled in the Playwright image used by the tests.
+Docker builder aligned on the same Node 26 release. The Playwright image used by
+the tests bundles its own Node 26 release.
