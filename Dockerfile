@@ -19,7 +19,7 @@ RUN test -z "$(find dist -name '*.js' -o -name '*.mjs')" \
     && ! grep -rlE '<script[^>]* (src|type)=' dist
 
 # Runtime image: static files served by nginx as a non-root user (uid 101)
-FROM docker.io/nginxinc/nginx-unprivileged:1.31.7-alpine AS release
+FROM docker.io/nginx/nginx-unprivileged:1.31.11-alpine AS release
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /srv/www
