@@ -74,7 +74,7 @@ dependencies in the lockfile without installing or building the site. The
 separate **Dependency audit** workflow runs daily at 07:23 UTC on the default
 branch and can be started from **Actions → Dependency audit → Run workflow**.
 Advisories or registry errors fail the run. The JSON report is visible in the
-log and retained as the `dependency-audit` artifact for 30 days, including on
+log and retained as the `dependency-audit` artifact for three days, including on
 audit failure. This workflow has read-only repository permissions and cannot
 publish a production image.
 
