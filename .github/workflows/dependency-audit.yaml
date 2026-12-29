@@ -31,5 +31,5 @@ jobs:
         with:
           name: dependency-audit
           path: dependency-audit.json
-          retention-days: 30
+          retention-days: 3
           if-no-files-found: error
